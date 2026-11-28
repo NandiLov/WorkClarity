@@ -207,6 +207,25 @@ npm --prefix frontend run build
 
 **Last team-reported verification for V1 fixes (`a48d241`):** 211 Python tests passed, 40 frontend tests passed, plus clean frontend lint and production build. These are local/test-environment results, not proof that authentication, persistence, or real-world production privacy requirements are complete.
 
+
+**Additional local QA verification (27 November 2026 — Lavanya Sai Bandla):**
+
+The following regression tests were executed locally:
+
+| Test Suite | Passed | Failed |
+| --- | ---: | ---: |
+| Backend | 72 | 0 |
+| AI Extraction | 59 | 0 |
+| Frontend | 40 | 0 |
+| **Total** | **171** | **0** |
+
+Additional verification:
+- Frontend production build completed successfully.
+- Frontend/backend integration testing was performed with the local backend running.
+- Shift review, correction, confirmation, rejection, and earnings workflows were tested.
+
+*These are individual local QA results, separate from the team-reported verification above. They are not CI or production test results.*
+
 ## Validation quality: synthetic regression evidence
 
 The [validation quality report](data_validation/docs/validation_quality_report.md) evaluates the rules on a **synthetic** dataset of 128 shift records: 33 with planted errors and 95 clean records.
