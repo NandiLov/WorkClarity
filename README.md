@@ -2,7 +2,7 @@
 
 **From fragmented work schedules to clearer shifts and earnings.**
 
-WorkClarity is a hackathon-stage web application for hourly workers who juggle schedules from one or more employers. It imports schedules, lets workers verify and correct shifts, identifies scheduling conflicts and missing details, and produces **estimated gross earnings** using deterministic backend rules.
+WorkClarity is an MMC BUILD Capstone project: a schedule-to-earnings assistant designed for hourly workers who manage shifts across one or more employers. It helps workers turn fragmented work schedules into a clearer weekly view, identify potential scheduling conflicts, and estimate gross earnings.
 
 > **Status — 25 November 2026:** V1 MVP deployment candidate. The team has reported a working Firebase-hosted frontend at [workclarity.web.app](https://workclarity.web.app), connected to a Google Cloud-hosted API, including a successful synthetic PDF-to-earnings demonstration. The repository's `feature/workclarity-v1-mvp` branch contains the integrated implementation. This is **not** a production-ready payroll or employee-data service. Do not upload real worker records without approved privacy, authentication, persistence, and cloud-cost controls.
 >
@@ -64,7 +64,21 @@ All demonstration data is synthetic. The video demonstrates the application's cu
 | Calculation | `backend/app/services/shift_calculations.py` | Authoritative validation, conflict detection, paid hours, and gross earnings, using server-side pay rules and known locations. |
 | Deployment configuration | `Dockerfile` + `firebase.json` | Python API container (Cloud Run compatible) and Firebase Hosting single-page-app configuration. |
 
-**Data path:** CSV is parsed in the browser; PDF/images are sent to the extraction API. Workers review/edit the resulting shift records. The frontend then posts their current records to the calculation API and displays its response. The browser stores its workspace locally.
+### Google Cloud services
+
+WorkClarity uses Google Cloud services to host and run its application:
+
+- **Firebase Hosting:** Hosts the React and Vite frontend, making the application accessible through the public web.
+  - Live application: https://workclarity.web.app
+
+- **Google Cloud Run:** Runs the Python FastAPI backend as a containerized service and provides the API endpoints used by the frontend.
+  - API service: https://workclarity-api-142439717540.us-central1.run.app
+
+This deployment separates the user-facing frontend from the backend processing services, allowing each component to be deployed and maintained independently.
+
+### Data flow
+
+CSV files are parsed in the browser, while PDF and image files are sent to the extraction API. Workers can review and edit the extracted shift records before confirming them. The frontend then sends the current records to the calculation API and displays the returned schedule and earnings estimates. The browser stores the demo workspace locally.
 
 ### API endpoints
 
